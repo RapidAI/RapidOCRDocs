@@ -156,6 +156,7 @@ EngineConfig:
         num_streams: -1
         enable_hyper_threading: null
         scheduling_core_type: null
+        inference_precision_hint: "f32"  # rapidocr>3.10.0
 
     paddle:
         cpu_math_library_num_threads: -1
@@ -212,6 +213,133 @@ EngineConfig:
 
     mnn: {}  # rapidocr>=3.6.0
 ```
+
+Each inference engine is described below. `Supported since` refers to the version in which the parameter first appeared in the default configuration `config.yaml`.
+
+#### ONNX Runtime
+
+##### Session Options
+
+| Parameter | Description | Default | Supported since |
+|-----------|-------------|---------|-----------------|
+| `intra_op_num_threads` | `SessionOptions.intra_op_num_threads`, number of threads used within an individual operator for parallelization. `-1` means ONNX Runtime decides automatically; when set manually, only values in `1 ~ number of CPU cores` take effect. | `-1` | `rapidocr>=0.0.3` |
+| `inter_op_num_threads` | `SessionOptions.inter_op_num_threads`, number of threads used to parallelize across different operators. `-1` means automatic; same effective range as above. | `-1` | `rapidocr>=0.0.3` |
+| `enable_cpu_mem_arena` | `SessionOptions.enable_cpu_mem_arena`, whether to enable the CPU memory arena. | `false` | `rapidocr>=3.0.0` |
+
+##### CPU Execution Provider
+
+| Parameter | Description | Default | Supported since |
+|-----------|-------------|---------|-----------------|
+| `cpu_ep_cfg.arena_extend_strategy` | CPU EP memory arena extension strategy. | `"kSameAsRequested"` | `rapidocr>=3.1.0` |
+
+##### CUDA Execution Provider
+
+| Parameter | Description | Default | Supported since |
+|-----------|-------------|---------|-----------------|
+| `use_cuda` | Whether to try enabling the CUDA EP; only takes effect when `onnxruntime-gpu` is installed and a usable GPU is present. | `false` | `rapidocr>=0.0.3` |
+| `cuda_ep_cfg.device_id` | CUDA device ID. | `0` | `rapidocr>=3.1.0` |
+| `cuda_ep_cfg.arena_extend_strategy` | CUDA EP memory arena extension strategy. | `"kNextPowerOfTwo"` | `rapidocr>=3.1.0` |
+| `cuda_ep_cfg.cudnn_conv_algo_search` | cuDNN convolution algorithm search strategy. | `"EXHAUSTIVE"` | `rapidocr>=3.1.0` |
+| `cuda_ep_cfg.do_copy_in_default_stream` | Whether to perform copies on the default CUDA stream. | `true` | `rapidocr>=3.1.0` |
+
+##### DirectML Execution Provider
+
+| Parameter | Description | Default | Supported since |
+|-----------|-------------|---------|-----------------|
+| `use_dml` | Whether to try enabling the DirectML EP; only takes effect on Windows 10 Build 18362+ with `onnxruntime-directml` installed. | `false` | `rapidocr>=0.0.3` |
+| `dml_ep_cfg` | DirectML EP options dictionary. When `null`: reuses `cuda_ep_cfg` if CUDA is available, otherwise reuses `cpu_ep_cfg`. | `null` | `rapidocr>=3.8.2` |
+
+##### CANN Execution Provider
+
+| Parameter | Description | Default | Supported since |
+|-----------|-------------|---------|-----------------|
+| `use_cann` | Whether to try enabling the CANN EP; requires an ONNX Runtime build with CANN support and the Ascend software stack. | `false` | `rapidocr>=3.1.0` |
+| `cann_ep_cfg.device_id` | CANN device ID. | `0` | `rapidocr>=3.1.0` |
+| `cann_ep_cfg.arena_extend_strategy` | CANN EP memory arena extension strategy. | `"kNextPowerOfTwo"` | `rapidocr>=3.1.0` |
+| `cann_ep_cfg.npu_mem_limit` | CANN EP memory limit, in bytes (20 GiB by default). | `21474836480` | `rapidocr>=3.1.0` |
+| `cann_ep_cfg.op_select_impl_mode` | Operator implementation selection mode. | `"high_performance"` | `rapidocr>=3.1.0` |
+| `cann_ep_cfg.optypelist_for_implmode` | Whitelist of operators to which the above mode applies. | `"Gelu"` | `rapidocr>=3.1.0` |
+| `cann_ep_cfg.enable_cann_graph` | Whether to enable graph mode. | `true` | `rapidocr>=3.1.0` |
+
+##### CoreML Execution Provider
+
+| Parameter | Description | Default | Supported since |
+|-----------|-------------|---------|-----------------|
+| `use_coreml` | Whether to try enabling the CoreML EP; only takes effect on macOS/iOS when the current ONNX Runtime includes `CoreMLExecutionProvider`. | `false` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.ModelFormat` | CoreML model format. | `"MLProgram"` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.MLComputeUnits` | Compute units selection. | `"ALL"` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.RequireStaticInputShapes` | Whether static input shapes are required. | `0` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.EnableOnSubgraphs` | Whether to enable CoreML on subgraphs. | `0` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.SpecializationStrategy` | Model specialization strategy. | `"FastPrediction"` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.ProfileComputePlan` | Whether to output compute plan profiling. | `0` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.AllowLowPrecisionAccumulationOnGPU` | Whether to allow low-precision accumulation on the GPU. | `0` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.ModelCacheDirectory` | CoreML model cache directory. | `"/tmp/RapidOCR"` | `rapidocr>=3.7.0` |
+
+#### OpenVINO
+
+| Parameter | Description | Default | Supported since |
+|-----------|-------------|---------|-----------------|
+| `inference_num_threads` | Number of CPU inference threads. `-1` means OpenVINO decides automatically; when set manually, only values in `1 ~ number of CPU cores` take effect. | `-1` | `rapidocr>=0.0.3` |
+| `performance_hint` | Performance hint, e.g. `"THROUGHPUT"`, `"LATENCY"`. `null` means not set explicitly, using the OpenVINO default policy. | `null` | `rapidocr>=3.3.0` |
+| `performance_num_requests` | Number of parallel requests for the performance hint. `-1` means automatic. | `-1` | `rapidocr>=3.3.0` |
+| `enable_cpu_pinning` | Whether to pin inference threads to CPU cores. `null` means using the OpenVINO default behavior. | `null` | `rapidocr>=3.3.0` |
+| `num_streams` | Number of inference streams. `-1` means automatic. | `-1` | `rapidocr>=3.3.0` |
+| `enable_hyper_threading` | Whether to use hyper-threading logical cores. `null` means using the OpenVINO default behavior. | `null` | `rapidocr>=3.3.0` |
+| `scheduling_core_type` | CPU core scheduling type, e.g. `"PCORE_ONLY"`, `"ECORE_ONLY"`. `null` means unrestricted. | `null` | `rapidocr>=3.3.0` |
+| `inference_precision_hint` | CPU inference precision hint; valid values are `"f32"`, `"bf16"`, `"f16"`, `"undefined"`. An explicit value overrides the precision OpenVINO derives from the hardware; if the hardware does not support `bf16/f16`, it may still fall back. RapidOCR defaults to `f32` to keep output consistent across CPUs; opt into `bf16/f16` explicitly for performance. | `"f32"` | `rapidocr>3.10.0` |
+
+#### PaddlePaddle
+
+| Parameter | Description | Default | Supported since |
+|-----------|-------------|---------|-----------------|
+| `cpu_math_library_num_threads` | Number of CPU math library threads. `-1` means PaddlePaddle decides automatically; when set manually, only values in `1 ~ number of CPU cores` take effect. | `-1` | `rapidocr>=2.0.6` |
+| `use_cuda` | Whether to use GPU. Requires a PaddlePaddle build with CUDA enabled and a usable GPU on the current device. | `false` | `rapidocr>=2.0.6` |
+| `cuda_ep_cfg.device_id` | GPU device ID. | `0` | `rapidocr>=3.4.3` |
+| `cuda_ep_cfg.gpu_mem` | Initial GPU memory pool size, in MB. | `500` | `rapidocr>=3.4.3` |
+| `use_npu` | Whether to use the NPU custom device. | `false` | `rapidocr>=3.3.0` |
+| `npu_ep_cfg.device_id` | NPU device ID. | `0` | `rapidocr>=3.4.3` |
+| `npu_ep_cfg.envs.FLAGS_npu_jit_compile` | NPU JIT compilation switch. | `0` | `rapidocr>=3.5.0` |
+| `npu_ep_cfg.envs.FLAGS_use_stride_kernel` | Whether to enable the stride kernel. | `0` | `rapidocr>=3.5.0` |
+| `npu_ep_cfg.envs.FLAGS_allocator_strategy` | Memory allocation strategy. | `"auto_growth"` | `rapidocr>=3.5.0` |
+| `npu_ep_cfg.envs.CUSTOM_DEVICE_BLACK_LIST` | List of operators disabled from custom device implementations. | `"pad3d,pad3d_grad,set_value,set_value_with_tensor"` | `rapidocr>=3.5.0` |
+| `npu_ep_cfg.envs.FLAGS_npu_scale_aclnn` | Whether to enable ACLNN operator scaling. | `"True"` | `rapidocr>=3.5.0` |
+| `npu_ep_cfg.envs.FLAGS_npu_split_aclnn` | Whether to enable ACLNN operator splitting. | `"True"` | `rapidocr>=3.5.0` |
+
+#### PyTorch
+
+| Parameter | Description | Default | Supported since |
+|-----------|-------------|---------|-----------------|
+| `use_cuda` | Whether to use the CUDA device. | `false` | `rapidocr>=0.0.3` |
+| `cuda_ep_cfg.device_id` | CUDA device ID, corresponding to `cuda:{device_id}`. | `0` | `rapidocr>=3.4.3` |
+| `use_npu` | Whether to use the NPU device. | `false` | `rapidocr>=3.4.2` |
+| `npu_ep_cfg.device_id` | NPU device ID, corresponding to `npu:{device_id}`. | `0` | `rapidocr>=3.4.3` |
+| `use_mps` | Whether to use the Apple MPS device (macOS). | `false` | `rapidocr>=3.7.0` |
+
+#### TensorRT
+
+| Parameter | Description | Default | Supported since |
+|-----------|-------------|---------|-----------------|
+| `device_id` | CUDA device ID, set via `cudaSetDevice` before building / inference. | `0` | `rapidocr>=3.7.0` |
+| `use_fp16` | Whether to enable FP16 precision; only takes effect when supported by the hardware. Takes precedence over `use_int8`. | `true` | `rapidocr>=3.7.0` |
+| `use_int8` | Whether to enable INT8 precision; only takes effect when supported by the hardware and `use_fp16=false`. | `false` | `rapidocr>=3.7.0` |
+| `workspace_size` | Workspace limit during TensorRT build, in bytes. | `1073741824` (1 GiB) | `rapidocr>=3.7.0` |
+| `cache_dir` | Cache directory for serialized engines. `null` means using `Global.model_root_dir/models`. | `null` | `rapidocr>=3.7.0` |
+| `force_rebuild` | Whether to ignore existing caches and force engine rebuild. | `false` | `rapidocr>=3.7.0` |
+| `det_profile.min_shape` | Lower bound of the detection model's dynamic shape, in NCHW order. | `[1, 3, 32, 32]` | `rapidocr>=3.7.0` |
+| `det_profile.opt_shape` | Optimal shape of the detection model's dynamic shape, in NCHW order. | `[1, 3, 736, 736]` | `rapidocr>=3.7.0` |
+| `det_profile.max_shape` | Upper bound of the detection model's dynamic shape, in NCHW order. | `[1, 3, 2048, 2048]` | `rapidocr>=3.7.0` |
+| `rec_profile.min_shape` | Lower bound of the recognition model's dynamic shape, in NCHW order. | `[1, 3, 48, 32]` | `rapidocr>=3.7.0` |
+| `rec_profile.opt_shape` | Optimal shape of the recognition model's dynamic shape, in NCHW order. | `[6, 3, 48, 320]` | `rapidocr>=3.7.0` |
+| `rec_profile.max_shape` | Upper bound of the recognition model's dynamic shape, in NCHW order. | `[6, 3, 48, 2048]` | `rapidocr>=3.7.0` |
+| `cls_profile.min_shape` | Lower bound of the classification model's dynamic shape, in NCHW order. | `[1, 3, 48, 32]` | `rapidocr>=3.7.0` |
+| `cls_profile.opt_shape` | Optimal shape of the classification model's dynamic shape, in NCHW order. | `[6, 3, 48, 192]` | `rapidocr>=3.7.0` |
+| `cls_profile.max_shape` | Upper bound of the classification model's dynamic shape, in NCHW order. | `[6, 3, 48, 192]` | `rapidocr>=3.7.0` |
+
+#### MNN
+
+| Parameter | Description | Default | Supported since |
+|-----------|-------------|---------|-----------------|
+| `mnn` | MNN engine configuration dictionary. No configurable items in the current version; keep it as an empty dictionary. | `{}` | `rapidocr>=3.6.0` |
 
 For detailed usage of this section, please refer to: [How to use different inference engines?](./how_to_use_infer_engine.md)
 

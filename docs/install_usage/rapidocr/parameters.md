@@ -156,6 +156,7 @@ EngineConfig:
         num_streams: -1
         enable_hyper_threading: null
         scheduling_core_type: null
+        inference_precision_hint: "f32"  # rapidocr>3.10.0
 
     paddle:
         cpu_math_library_num_threads: -1
@@ -212,6 +213,133 @@ EngineConfig:
 
     mnn: {}  # rapidocr>=3.6.0
 ```
+
+以下按推理引擎逐项说明。`支持版本` 指该参数首次出现在默认配置 `config.yaml` 中的版本。
+
+#### ONNX Runtime
+
+##### Session 选项
+
+| 参数 | 含义 | 默认值 | 支持版本 |
+|------|------|--------|----------|
+| `intra_op_num_threads` | `SessionOptions.intra_op_num_threads`，单个算子内部并行线程数。`-1` 表示由 ONNX Runtime 自动决定；手动设置时仅在 `1 ~ CPU 核心数` 范围内生效。| `-1` | `rapidocr>=0.0.3` |
+| `inter_op_num_threads` | `SessionOptions.inter_op_num_threads`，不同算子之间的并行线程数。`-1` 表示自动决定；生效范围同上。| `-1` | `rapidocr>=0.0.3` |
+| `enable_cpu_mem_arena` | `SessionOptions.enable_cpu_mem_arena`，是否启用 CPU 内存池复用。| `false` | `rapidocr>=3.0.0` |
+
+##### CPU Execution Provider
+
+| 参数 | 含义 | 默认值 | 支持版本 |
+|------|------|--------|----------|
+| `cpu_ep_cfg.arena_extend_strategy` | CPU EP 内存池扩展示略。| `"kSameAsRequested"` | `rapidocr>=3.1.0` |
+
+##### CUDA Execution Provider
+
+| 参数 | 含义 | 默认值 | 支持版本 |
+|------|------|--------|----------|
+| `use_cuda` | 是否尝试启用 CUDA EP；仅当安装 `onnxruntime-gpu` 且环境存在可用 GPU 时生效。| `false` | `rapidocr>=0.0.3` |
+| `cuda_ep_cfg.device_id` | CUDA 设备 ID。| `0` | `rapidocr>=3.1.0` |
+| `cuda_ep_cfg.arena_extend_strategy` | CUDA EP 显存池扩展示略。| `"kNextPowerOfTwo"` | `rapidocr>=3.1.0` |
+| `cuda_ep_cfg.cudnn_conv_algo_search` | cuDNN 卷积算法搜索策略。| `"EXHAUSTIVE"` | `rapidocr>=3.1.0` |
+| `cuda_ep_cfg.do_copy_in_default_stream` | 是否在默认 CUDA stream 上执行拷贝。| `true` | `rapidocr>=3.1.0` |
+
+##### DirectML Execution Provider
+
+| 参数 | 含义 | 默认值 | 支持版本 |
+|------|------|--------|----------|
+| `use_dml` | 是否尝试启用 DirectML EP；仅 Windows 10 Build 18362+ 且安装 `onnxruntime-directml` 时生效。| `false` | `rapidocr>=0.0.3` |
+| `dml_ep_cfg` | DirectML EP 参数字典。`null` 时：若 CUDA 可用则复用 `cuda_ep_cfg`，否则复用 `cpu_ep_cfg`。| `null` | `rapidocr>=3.8.2` |
+
+##### CANN Execution Provider
+
+| 参数 | 含义 | 默认值 | 支持版本 |
+|------|------|--------|----------|
+| `use_cann` | 是否尝试启用 CANN EP；需安装带 CANN 支持的 ONNX Runtime 及昇腾软件栈。| `false` | `rapidocr>=3.1.0` |
+| `cann_ep_cfg.device_id` | CANN 设备 ID。| `0` | `rapidocr>=3.1.0` |
+| `cann_ep_cfg.arena_extend_strategy` | CANN EP 内存池扩展示略。| `"kNextPowerOfTwo"` | `rapidocr>=3.1.0` |
+| `cann_ep_cfg.npu_mem_limit` | CANN EP 显存上限，单位字节（默认 20 GiB）。| `21474836480` | `rapidocr>=3.1.0` |
+| `cann_ep_cfg.op_select_impl_mode` | 算子实现选择模式。| `"high_performance"` | `rapidocr>=3.1.0` |
+| `cann_ep_cfg.optypelist_for_implmode` | 应用上述模式的算子白名单。| `"Gelu"` | `rapidocr>=3.1.0` |
+| `cann_ep_cfg.enable_cann_graph` | 是否启用计算图模式。| `true` | `rapidocr>=3.1.0` |
+
+##### CoreML Execution Provider
+
+| 参数 | 含义 | 默认值 | 支持版本 |
+|------|------|--------|----------|
+| `use_coreml` | 是否尝试启用 CoreML EP；仅 macOS/iOS 且当前 ONNX Runtime 包含 `CoreMLExecutionProvider` 时生效。| `false` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.ModelFormat` | CoreML 模型格式。| `"MLProgram"` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.MLComputeUnits` | 计算单元选择。| `"ALL"` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.RequireStaticInputShapes` | 是否要求静态输入 Shape。| `0` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.EnableOnSubgraphs` | 是否在子图上启用 CoreML。| `0` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.SpecializationStrategy` | 模型特化策略。| `"FastPrediction"` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.ProfileComputePlan` | 是否输出计算计划性能分析。| `0` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.AllowLowPrecisionAccumulationOnGPU` | 是否允许 GPU 低精度累加。| `0` | `rapidocr>=3.7.0` |
+| `coreml_ep_cfg.ModelCacheDirectory` | CoreML 模型缓存目录。| `"/tmp/RapidOCR"` | `rapidocr>=3.7.0` |
+
+#### OpenVINO
+
+| 参数 | 含义 | 默认值 | 支持版本 |
+|------|------|--------|----------|
+| `inference_num_threads` | CPU 推理线程数。`-1` 表示由 OpenVINO 自动决定；手动设置时仅在 `1 ~ CPU 核心数` 范围内生效。| `-1` | `rapidocr>=0.0.3` |
+| `performance_hint` | 性能倾向提示，如 `"THROUGHPUT"`、`"LATENCY"`。`null` 表示不显式设置，使用 OpenVINO 默认策略。| `null` | `rapidocr>=3.3.0` |
+| `performance_num_requests` | 性能提示对应的并行请求数。`-1` 表示自动。| `-1` | `rapidocr>=3.3.0` |
+| `enable_cpu_pinning` | 是否将推理线程绑定到 CPU 核心。`null` 表示使用 OpenVINO 默认行为。| `null` | `rapidocr>=3.3.0` |
+| `num_streams` | 推理流数量。`-1` 表示自动。| `-1` | `rapidocr>=3.3.0` |
+| `enable_hyper_threading` | 是否使用超线程逻辑核心。`null` 表示使用 OpenVINO 默认行为。| `null` | `rapidocr>=3.3.0` |
+| `scheduling_core_type` | CPU 核心调度类型，如 `"PCORE_ONLY"`、`"ECORE_ONLY"`。`null` 表示不限制。| `null` | `rapidocr>=3.3.0` |
+| `inference_precision_hint` | CPU 推理精度提示，可选 `"f32"`、`"bf16"`、`"f16"`、`"undefined"`。显式设置会覆盖 OpenVINO 按硬件推导的精度；硬件不支持 `bf16/f16` 时仍可能回退。RapidOCR 默认固定为 `f32`，以保证不同 CPU 上输出一致；需要性能时可显式切到 `bf16/f16`。| `"f32"` | `rapidocr>3.10.0` |
+
+#### PaddlePaddle
+
+| 参数 | 含义 | 默认值 | 支持版本 |
+|------|------|--------|----------|
+| `cpu_math_library_num_threads` | CPU 数学库线程数。`-1` 表示由 PaddlePaddle 自动决定；手动设置时仅在 `1 ~ CPU 核心数` 范围内生效。| `-1` | `rapidocr>=2.0.6` |
+| `use_cuda` | 是否使用 GPU。需 PaddlePaddle 编译时启用 CUDA，且当前设备存在可用 GPU。| `false` | `rapidocr>=2.0.6` |
+| `cuda_ep_cfg.device_id` | GPU 设备 ID。| `0` | `rapidocr>=3.4.3` |
+| `cuda_ep_cfg.gpu_mem` | 初始显存池大小，单位 MB。| `500` | `rapidocr>=3.4.3` |
+| `use_npu` | 是否使用 NPU 自定义设备。| `false` | `rapidocr>=3.3.0` |
+| `npu_ep_cfg.device_id` | NPU 设备 ID。| `0` | `rapidocr>=3.4.3` |
+| `npu_ep_cfg.envs.FLAGS_npu_jit_compile` | NPU JIT 编译开关。| `0` | `rapidocr>=3.5.0` |
+| `npu_ep_cfg.envs.FLAGS_use_stride_kernel` | 是否启用 stride kernel。| `0` | `rapidocr>=3.5.0` |
+| `npu_ep_cfg.envs.FLAGS_allocator_strategy` | 显存分配策略。| `"auto_growth"` | `rapidocr>=3.5.0` |
+| `npu_ep_cfg.envs.CUSTOM_DEVICE_BLACK_LIST` | 禁用自定义设备实现的算子列表。| `"pad3d,pad3d_grad,set_value,set_value_with_tensor"` | `rapidocr>=3.5.0` |
+| `npu_ep_cfg.envs.FLAGS_npu_scale_aclnn` | 是否启用 ACLNN 算子缩放。| `"True"` | `rapidocr>=3.5.0` |
+| `npu_ep_cfg.envs.FLAGS_npu_split_aclnn` | 是否启用 ACLNN 算子拆分。| `"True"` | `rapidocr>=3.5.0` |
+
+#### PyTorch
+
+| 参数 | 含义 | 默认值 | 支持版本 |
+|------|------|--------|----------|
+| `use_cuda` | 是否使用 CUDA 设备。| `false` | `rapidocr>=0.0.3` |
+| `cuda_ep_cfg.device_id` | CUDA 设备 ID，对应 `cuda:{device_id}`。| `0` | `rapidocr>=3.4.3` |
+| `use_npu` | 是否使用 NPU 设备。| `false` | `rapidocr>=3.4.2` |
+| `npu_ep_cfg.device_id` | NPU 设备 ID，对应 `npu:{device_id}`。| `0` | `rapidocr>=3.4.3` |
+| `use_mps` | 是否使用 Apple MPS 设备（macOS）。| `false` | `rapidocr>=3.7.0` |
+
+#### TensorRT
+
+| 参数 | 含义 | 默认值 | 支持版本 |
+|------|------|--------|----------|
+| `device_id` | CUDA 设备 ID，构建 / 推理前通过 `cudaSetDevice` 设置。| `0` | `rapidocr>=3.7.0` |
+| `use_fp16` | 是否启用 FP16 精度；仅在硬件支持时生效。优先级高于 `use_int8`。| `true` | `rapidocr>=3.7.0` |
+| `use_int8` | 是否启用 INT8 精度；仅在硬件支持且 `use_fp16=false` 时生效。| `false` | `rapidocr>=3.7.0` |
+| `workspace_size` | TensorRT 构建时的 workspace 上限，单位字节。| `1073741824`（1 GiB） | `rapidocr>=3.7.0` |
+| `cache_dir` | 序列化 engine 的缓存目录。`null` 表示使用 `Global.model_root_dir/models`。| `null` | `rapidocr>=3.7.0` |
+| `force_rebuild` | 是否忽略已有缓存强制重建 engine。| `false` | `rapidocr>=3.7.0` |
+| `det_profile.min_shape` | 检测模型动态 Shape 下界，顺序为 NCHW。| `[1, 3, 32, 32]` | `rapidocr>=3.7.0` |
+| `det_profile.opt_shape` | 检测模型动态 Shape 最优值，顺序为 NCHW。| `[1, 3, 736, 736]` | `rapidocr>=3.7.0` |
+| `det_profile.max_shape` | 检测模型动态 Shape 上界，顺序为 NCHW。| `[1, 3, 2048, 2048]` | `rapidocr>=3.7.0` |
+| `rec_profile.min_shape` | 识别模型动态 Shape 下界，顺序为 NCHW。| `[1, 3, 48, 32]` | `rapidocr>=3.7.0` |
+| `rec_profile.opt_shape` | 识别模型动态 Shape 最优值，顺序为 NCHW。| `[6, 3, 48, 320]` | `rapidocr>=3.7.0` |
+| `rec_profile.max_shape` | 识别模型动态 Shape 上界，顺序为 NCHW。| `[6, 3, 48, 2048]` | `rapidocr>=3.7.0` |
+| `cls_profile.min_shape` | 分类模型动态 Shape 下界，顺序为 NCHW。| `[1, 3, 48, 32]` | `rapidocr>=3.7.0` |
+| `cls_profile.opt_shape` | 分类模型动态 Shape 最优值，顺序为 NCHW。| `[6, 3, 48, 192]` | `rapidocr>=3.7.0` |
+| `cls_profile.max_shape` | 分类模型动态 Shape 上界，顺序为 NCHW。| `[6, 3, 48, 192]` | `rapidocr>=3.7.0` |
+
+#### MNN
+
+| 参数 | 含义 | 默认值 | 支持版本 |
+|------|------|--------|----------|
+| `mnn` | MNN 引擎配置字典。当前版本无可配置项，保留为空字典即可。| `{}` | `rapidocr>=3.6.0` |
 
 该部分的详细使用，请参见：[如何使用不同推理引擎？](./how_to_use_infer_engine.md)
 

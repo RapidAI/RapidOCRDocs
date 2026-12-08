@@ -156,7 +156,7 @@ EngineConfig:
         num_streams: -1
         enable_hyper_threading: null
         scheduling_core_type: null
-        inference_precision_hint: "f32"  # rapidocr>3.10.0
+        inference_precision_hint: "f32"  # rapidocr>=3.10.1
 
     paddle:
         cpu_math_library_num_threads: -1
@@ -286,7 +286,7 @@ Each inference engine is described below. `Supported since` refers to the versio
 | `num_streams` | Number of inference streams. `-1` means automatic. | `-1` | `rapidocr>=3.3.0` |
 | `enable_hyper_threading` | Whether to use hyper-threading logical cores. `null` means using the OpenVINO default behavior. | `null` | `rapidocr>=3.3.0` |
 | `scheduling_core_type` | CPU core scheduling type, e.g. `"PCORE_ONLY"`, `"ECORE_ONLY"`. `null` means unrestricted. | `null` | `rapidocr>=3.3.0` |
-| `inference_precision_hint` | CPU inference precision hint; valid values are `"f32"`, `"bf16"`, `"f16"`, `"undefined"`. An explicit value overrides the precision OpenVINO derives from the hardware; if the hardware does not support `bf16/f16`, it may still fall back. RapidOCR defaults to `f32` to keep output consistent across CPUs; opt into `bf16/f16` explicitly for performance. | `"f32"` | `rapidocr>3.10.0` |
+| `inference_precision_hint` | CPU inference precision hint; valid values are `"f32"`, `"bf16"`, `"f16"`, `"undefined"`. An explicit value overrides the precision OpenVINO derives from the hardware; if the hardware does not support `bf16/f16`, it may still fall back. RapidOCR defaults to `f32` to keep output consistent across CPUs; opt into `bf16/f16` explicitly for performance. | `"f32"` | `rapidocr>=3.10.1` |
 
 #### PaddlePaddle
 

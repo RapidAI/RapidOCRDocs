@@ -148,7 +148,7 @@ EngineConfig:
         num_streams: -1
         enable_hyper_threading: null
         scheduling_core_type: null
-        inference_precision_hint: "f32"  # rapidocr>3.10.0
+        inference_precision_hint: "f32"  # rapidocr>=3.10.1
 
     paddle:
         cpu_math_library_num_threads: -1
@@ -278,7 +278,7 @@ EngineConfig:
 | `num_streams` | 推理流数量。`-1` 表示自动。| `-1` | `rapidocr>=3.3.0` |
 | `enable_hyper_threading` | 是否使用超线程逻辑核心。`null` 表示使用 OpenVINO 默认行为。| `null` | `rapidocr>=3.3.0` |
 | `scheduling_core_type` | CPU 核心调度类型，如 `"PCORE_ONLY"`、`"ECORE_ONLY"`。`null` 表示不限制。| `null` | `rapidocr>=3.3.0` |
-| `inference_precision_hint` | CPU 推理精度提示，可选 `"f32"`、`"bf16"`、`"f16"`、`"undefined"`。显式设置会覆盖 OpenVINO 按硬件推导的精度；硬件不支持 `bf16/f16` 时仍可能回退。RapidOCR 默认固定为 `f32`，以保证不同 CPU 上输出一致；需要性能时可显式切到 `bf16/f16`。| `"f32"` | `rapidocr>3.10.0` |
+| `inference_precision_hint` | CPU 推理精度提示，可选 `"f32"`、`"bf16"`、`"f16"`、`"undefined"`。显式设置会覆盖 OpenVINO 按硬件推导的精度；硬件不支持 `bf16/f16` 时仍可能回退。RapidOCR 默认固定为 `f32`，以保证不同 CPU 上输出一致；需要性能时可显式切到 `bf16/f16`。| `"f32"` | `rapidocr>=3.10.1` |
 
 #### PaddlePaddle
 

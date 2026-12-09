@@ -42,7 +42,7 @@ If you find this project helpful for your work or study, we kindly ask you to gi
 ```mermaid
 ---
 config:
-  fontFamily: "PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+  fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
   look: handDrawn
 ---
 flowchart LR

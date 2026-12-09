@@ -1,6 +1,7 @@
 @import url("https://giscus.app/themes/transparent_dark.css");
 
 body {
-  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI",
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI",
     "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }

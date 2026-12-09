@@ -42,7 +42,7 @@ RapidOCR 是一款完全开源免费、支持离线快速部署的多平台多�
 ```mermaid
 ---
 config:
-  fontFamily: "PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+  fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
   look: handDrawn
 ---
 flowchart LR

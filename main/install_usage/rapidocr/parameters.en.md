@@ -99,6 +99,8 @@ result = engine(img_url, return_word_box=True, return_single_char_box=True)
 
 This section contains the configuration for the relevant inference engines; configure it as needed. Some keywords may be added to or removed from this section in the future; if you have any requests, feel free to point them out in the comment section below the document.
 
+Related documentation: [How to use different inference engines?](./how_to_use_infer_engine.md)
+
 ```yaml linenums="1"
 EngineConfig:
     onnxruntime:
@@ -332,17 +334,6 @@ Each inference engine is described below. `Supported since` refers to the versio
 | Parameter | Description | Default | Supported since |
 |-----------|-------------|---------|-----------------|
 | `mnn` | MNN engine configuration dictionary. No configurable items in the current version; keep it as an empty dictionary. | `{}` | `rapidocr>=3.6.0` |
-
-For detailed usage of this section, please refer to: [How to use different inference engines?](./how_to_use_infer_engine.md)
-
-APIs of each inference engine:
-
-- ONNX Runtime Python API: see [Python API](https://onnxruntime.ai/docs/api/python/api_summary.html)
-- OpenVINO Python API: see [OpenVINO Python API](https://docs.openvino.ai/2025/api/ie_python_api/api.html)
-- PaddlePaddle API: see [API Documentation](https://www.paddlepaddle.org.cn/documentation/docs/zh/api/index_cn.html)
-- PyTorch API: see [PyTorch documentation](https://docs.pytorch.org/docs/stable/index.html)
-- MNN API: see [MNN](https://mnn-docs.readthedocs.io/en/latest/index.html)
-- TensorRT API: see [TensorRT Python API](https://docs.nvidia.com/deeplearning/tensorrt/latest/_static/python-api/index.html)
 
 The first 4 parameters of the following three sections are basically similar; the correspondence is shown in the table below. For details, please refer to the [Model List](../../model_list.md) document:
 

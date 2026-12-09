@@ -42,7 +42,7 @@ If you find this project helpful for your work or study, we kindly ask you to gi
 ```mermaid
 ---
 config:
-  fontFamily: "Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"
+  fontFamily: "PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
   look: handDrawn
 ---
 flowchart LR

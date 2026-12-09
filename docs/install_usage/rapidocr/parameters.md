@@ -107,6 +107,8 @@ result = engine(img_url, return_word_box=True, return_single_char_box=True)
 
 该部分为相关推理引擎的配置文件，大家可按需配置。该部分后面可能会增删部分关键字，如果有需求，可以在文档下面评论区指出。
 
+相关文档：[如何使用不同推理引擎？](./how_to_use_infer_engine.md)
+
 ```yaml linenums="1"
 EngineConfig:
     onnxruntime:
@@ -340,17 +342,6 @@ EngineConfig:
 | 参数 | 含义 | 默认值 | 支持版本 |
 |------|------|--------|----------|
 | `mnn` | MNN 引擎配置字典。当前版本无可配置项，保留为空字典即可。| `{}` | `rapidocr>=3.6.0` |
-
-该部分的详细使用，请参见：[如何使用不同推理引擎？](./how_to_use_infer_engine.md)
-
-各个推理引擎的 API：
-
-- ONNX Runtime Python API 参见：[Python API](https://onnxruntime.ai/docs/api/python/api_summary.html)
-- OpenVINO Python API 参见：[OpenVINO Python API](https://docs.openvino.ai/2025/api/ie_python_api/api.html)
-- PaddlePaddle API 参见：[API 文档](https://www.paddlepaddle.org.cn/documentation/docs/zh/api/index_cn.html)
-- PyTorch API 参见：[PyTorch documentation](https://docs.pytorch.org/docs/stable/index.html)
-- MNN API 参见：[MNN](https://mnn-docs.readthedocs.io/en/latest/index.html)
-- TensorRT API 参见：[TensorRT Python API](https://docs.nvidia.com/deeplearning/tensorrt/latest/_static/python-api/index.html)
 
 以下三部分前 4 个参数基本类似，对应关系如下表，具体请参见 [模型列表](../../model_list.md) 文档：
 

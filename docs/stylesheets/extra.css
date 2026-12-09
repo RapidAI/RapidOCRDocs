@@ -1,12 +1,22 @@
 :root {
   --admonition-border-left-width: 0.2rem;
   --base-border-radius: 1rem;
-  --md-text-font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
-    "Segoe UI", sans-serif;
-  /* Use installed system monospace fonts for crisp, predictable code rendering. */
-  --md-code-font: "SFMono-Regular", Menlo, Monaco, Consolas,
+  --md-text-font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI",
+    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --md-code-font: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas,
     "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
-  --md-typeset-font-weight: 450;
+  --md-typeset-font-weight: 400;
+}
+
+/* 自托管拉丁子集；中文回退到系统字体。 */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/JetBrainsMono-Latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2000-206F, U+2190-21FF,
+    U+2200-22FF, U+2500-257F, U+25A0-25FF, U+3000-303F;
 }
 
 
@@ -31,9 +41,17 @@
   --md-footer-bg-color--dark: #101010;
 }
 
-/* 技术文档正文略加字重，改善中文在高分屏上的可读性 */
+/* 中文正文使用系统字体原生字重，避免 450 造成的发虚。 */
 .md-typeset {
   font-weight: var(--md-typeset-font-weight);
+}
+
+.md-typeset p,
+.md-typeset li,
+.md-typeset td,
+.md-typeset th,
+.md-typeset blockquote {
+  line-height: 1.75;
 }
 
 /* Keep inline code and code blocks aligned with Material's default rendering. */

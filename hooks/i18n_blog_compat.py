@@ -2,14 +2,16 @@
 
 Material 的 blog 插件与 mkdocs-static-i18n 不兼容：两者同时启用时博客页面会渲染为空
 （ultrabug/mkdocs-static-i18n#283）。因此博客只保留默认语言（中文），并在 i18n 插件
-运行期间把博客文件从文件列表中摘出，运行结束后再放回。
+运行期间把博客文件从文件列表中摘出，运行结束后在每次构建中放回，保持默认语言的
+目标 URL，避免译文页面生成失效的 `.md` 链接。
 
 Hides the blog files from the i18n plugin so that both can be used together.
 
 The Material blog plugin is not compatible with mkdocs-static-i18n: when both are
 enabled the blog renders empty (ultrabug/mkdocs-static-i18n#283). Blog posts are
-therefore kept in the default language only, and detached from the file list while
-the i18n plugin runs.
+therefore kept in the default language only, detached from the file list while the
+i18n plugin runs, and reattached in every build with default-language URLs so
+translated pages do not emit broken `.md` links.
 
 Adapted from a hook by Kamil Krzyśków (HRY), MIT licensed, originally written for
 the Gothic Modding Community.
@@ -29,16 +31,6 @@ def _default_locale(config) -> str:
         if default_language:
             return default_language
     return "zh"
-
-
-def _is_default_language_build(config) -> bool:
-    """Only render blog files in the default-language site."""
-    default_locale = _default_locale(config)
-    for plugin in config.plugins.values():
-        current_language = getattr(plugin, "current_language", None)
-        if current_language:
-            return current_language == default_locale
-    return True
 
 
 def _blog_prefixes(config) -> tuple[str, ...]:
@@ -76,14 +68,15 @@ def _detach_blog_files(files: Files, config, *_, **__) -> Files:
 
 @plugins.event_priority(-105)
 def _reattach_blog_files(files: Files, config, *_, **__) -> Files:
-    """Runs after the i18n plugin has processed the remaining files."""
-    if not _is_default_language_build(config):
-        return files
+    """Reattach blog files after i18n, in every language build.
 
+    Keeping the files in the collection lets the nav and translated pages
+    resolve blog/changelog links instead of emitting raw `.md` paths.
+    """
     default_locale = _default_locale(config)
     for file in BLOG_FILES:
         # Files detached before mkdocs-static-i18n.on_files do not receive the
-        # metadata that its i18n sitemap expects.  Blog content intentionally
+        # metadata that its i18n sitemap expects. Blog content intentionally
         # remains in the default language, so provide the corresponding
         # self-alternate before putting it back into the final file collection.
         if not hasattr(file, "alternates"):

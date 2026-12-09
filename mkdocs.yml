@@ -16,6 +16,7 @@ theme:
   # logo: /static/images/favicon-lightning.svg
   favicon: ./static/images/favicon-lightning.svg
   language: zh
+  font: false
   custom_dir: overrides
   features:
     - announce.dismiss

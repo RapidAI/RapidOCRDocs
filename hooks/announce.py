@@ -172,7 +172,7 @@ def _page_section(src_uri: str) -> str:
     return "docs"
 
 
-def _blog_slug(meta: dict[str, Any], title: str) -> str:
+def _post_slug(meta: dict[str, Any], title: str) -> str:
     slug = meta.get("slug")
     if isinstance(slug, str) and slug.strip():
         return slug.strip("/")
@@ -229,8 +229,8 @@ def _iter_articles(config):
             "src_uri": src_uri,
             "title": title,
         }
-        if section == "blog":
-            article["slug"] = _blog_slug(meta, title)
+        if section in {"blog", "changelog"}:
+            article["slug"] = _post_slug(meta, title)
         yield article
 
 
@@ -238,6 +238,8 @@ def _build_page_url(article: dict[str, Any]) -> str:
     if article["section"] == "blog":
         created = article["created"]
         return f"blog/{created:%Y/%m/%d}/{article['slug']}/"
+    if article["section"] == "changelog":
+        return f"changelog/{article['slug']}/"
 
     src_uri = article["src_uri"]
     if src_uri.endswith(".md"):

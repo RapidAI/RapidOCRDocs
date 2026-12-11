@@ -17,12 +17,14 @@ Adapted from a hook by Kamil Krzyśków (HRY), MIT licensed, originally written 
 the Gothic Modding Community.
 """
 
+import re
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from mkdocs import plugins
 from mkdocs.structure.files import File, Files
-from mkdocs_static_i18n import is_relative_to, suffix
+from mkdocs_static_i18n import folder, is_relative_to, suffix
 
 BLOG_FILES: list[File] = []
 """Blog files removed from the build, kept between the two events below."""
@@ -69,6 +71,13 @@ def _extra_blog_prefixes(config) -> tuple[str, ...]:
     return tuple(prefix for prefix in _blog_prefixes(config) if prefix != "blog/")
 
 
+def _i18n_file_factory(plugin):
+    """Match the i18n plugin's docs_structure setting."""
+    if getattr(plugin.config, "docs_structure", "suffix") == "folder":
+        return folder.create_i18n_file
+    return suffix.create_i18n_file
+
+
 @plugins.event_priority(-95)
 def _detach_blog_files(files: Files, config, *_, **__) -> Files:
     """Runs after the blog plugin (-50) and before the i18n plugin (-100)."""
@@ -100,8 +109,7 @@ def _reattach_blog_files(files: Files, config, *_, **__) -> Files:
         # Files detached before mkdocs-static-i18n.on_files do not receive the
         # metadata that its i18n sitemap expects. Provide a self-alternate; the
         # remaining locales are filled in by on_nav below.
-        if not hasattr(file, "alternates"):
-            file.alternates = {current_locale: file}
+        file.alternates = {current_locale: file}
         files.append(file)
     return files
 
@@ -118,7 +126,7 @@ def on_nav(nav, config, files):
     if plugin is None or not prefixes:
         return nav
 
-    create_i18n_file = suffix.create_i18n_file
+    create_i18n_file = _i18n_file_factory(plugin)
     i18n_src_uris = {}
     i18n_alternate_src_uris = defaultdict(list)
 
@@ -163,17 +171,45 @@ def on_nav(nav, config, files):
 
 
 DEFAULT_404: bytes | None = None
-"""Default-locale 404.html, kept before translated builds overwrite it."""
+"""Default-locale 404.html kept for restoring the root file."""
+
+RENDERED_404: dict[str, bytes] = {}
+"""Rendered 404.html per locale, captured before the file is overwritten."""
 
 
+def on_pre_build(config, **_):
+    """Reset cached 404.html only for a fresh default-locale build."""
+    global DEFAULT_404
+    if _current_locale(config) == _default_locale(config):
+        DEFAULT_404 = None
+        RENDERED_404.clear()
+
+
+def on_post_template(output, template_name, config):
+    """Capture 404.html with language links pinned to each locale homepage."""
+    if template_name != "404.html":
+        return output
+
+    base_url = urlsplit(config.site_url or "/").path.rstrip("/")
+    default_locale = _default_locale(config)
+
+    def _homepage(match):
+        locale = match.group("lang")
+        link = base_url + ("" if locale == default_locale else f"/{locale}") + "/"
+        return f'{match.group("before")}{link}{match.group("after")}'
+
+    pattern = (
+        r'(?P<before><a href=")[^"]*'
+        r'(?P<after>" hreflang="(?P<lang>[^"]+)" class="md-select__link">)'
+    )
+    output = re.sub(pattern, _homepage, output)
+    RENDERED_404[_current_locale(config)] = output.encode("utf-8")
+    return output
+
+
+@plugins.event_priority(0)
 def on_post_build(config):
-    """Keep root 404.html in the default locale and save translated copies.
-
-    The 404 template lives at the site root. mkdocs-static-i18n renders it on
-    every locale build, so the last (translated) build would otherwise replace
-    the default-language page. Run before the i18n plugin's own on_post_build
-    (which is priority -100) so the default page is captured first.
-    """
+    """Keep root 404.html in the default locale and save translated copies."""
     global DEFAULT_404
 
     site_dir = Path(config.site_dir)
@@ -182,13 +218,23 @@ def on_post_build(config):
         return
 
     locale = _current_locale(config)
-    if locale == _default_locale(config):
-        DEFAULT_404 = root_404.read_bytes()
+    rendered = RENDERED_404.get(locale)
+    default_locale = _default_locale(config)
+
+    if locale == default_locale:
+        if rendered is not None:
+            DEFAULT_404 = rendered
+            root_404.write_bytes(rendered)
+        else:
+            DEFAULT_404 = root_404.read_bytes()
         return
 
     locale_404 = site_dir / locale / "404.html"
     locale_404.parent.mkdir(parents=True, exist_ok=True)
-    locale_404.write_bytes(root_404.read_bytes())
+    if rendered is not None:
+        locale_404.write_bytes(rendered)
+    else:
+        locale_404.write_bytes(root_404.read_bytes())
     if DEFAULT_404 is not None:
         root_404.write_bytes(DEFAULT_404)
 

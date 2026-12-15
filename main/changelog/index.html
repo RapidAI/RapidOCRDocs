@@ -2493,7 +2493,7 @@ You're not viewing the latest version.
   <div class="md-content" data-md-component="content">
     <div class="md-content__inner">
       <header class="md-typeset">
-        <h1 id="_1">更新日志<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+        <h1 id="_1">更新日志<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1><p class="page-views">本文阅读数：<span id="page-view-count">-</span> 次</p>
       </header>
       
         <article class="md-post md-post--excerpt">
@@ -3345,7 +3345,7 @@ You're not viewing the latest version.
   
 </div>
 
-            <!-- 不蒜子（前台显示访问量） -->
+            <!-- 自建计数器（Cloudflare Worker + D1），沿用原不蒜子 span id -->
             <style>
                 .site-visit-count {
                     padding: 0 12px;
@@ -3355,11 +3355,11 @@ You're not viewing the latest version.
                     font-size: 0.85rem;
                 }
             </style>
-            <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+            <script defer src="../javascripts/counter.js"></script>
             <div class="site-visit-count">
-                本站总访问量：<span id="busuanzi_value_site_pv"></span> 次
+                本站总访问量：<span id="busuanzi_value_site_pv">-</span> 次
                 &nbsp;&nbsp;|&nbsp;&nbsp;
-                访客数：<span id="busuanzi_value_site_uv"></span> 人
+                访客数：<span id="busuanzi_value_site_uv">-</span> 人
             </div>
 
             <!-- Social links -->

@@ -1,0 +1,14 @@
+name = "rapidocr-docs-counter"
+main = "src/index.js"
+compatibility_date = "2026-12-14"
+
+# 历史基数（不蒜子旧值）：显示值 = 基数 + D1 实际计数
+# 调整这里后需重新部署 Worker 才生效
+[vars]
+BASE_PV = "209059"
+BASE_UV = "83932"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rapidocr-docs-counter"
+database_id = "59c92220-3b5b-431d-a385-705166d5787c"

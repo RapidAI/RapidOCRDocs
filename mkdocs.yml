@@ -191,6 +191,7 @@ hooks:
   - hooks/change_copyright.py
   - hooks/link.py
   - hooks/markdown_export.py
+  - hooks/page_views.py
 
 extra_css:
   - stylesheets/extra.css

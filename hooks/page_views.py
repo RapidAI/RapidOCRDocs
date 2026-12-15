@@ -1,8 +1,9 @@
 # -*- encoding: utf-8 -*-
-"""在页面注入阅读数，由 counter.js 填入实际数值。
+"""在页面元信息栏注入阅读数，由 counter.js 填入实际数值。
 
 - 博客/更新日志文章：注入左侧元信息栏 .md-post__meta
-- 普通页面：注入正文末尾（</article> 前）
+- 普通页面：注入顶部元信息栏 .md-source-file（与 GitHub、贡献者同行）
+无元信息栏时降级到 h1 之后。
 """
 
 import re
@@ -26,15 +27,23 @@ POST_FACT = (
     '<li class="md-nav__item">'
     '<div class="md-nav__link">'
     '<span class="md-icon" title="阅读数">' + EYE_SVG + "</span>"
-    '<span class="md-ellipsis">阅读数：<span id="' + VIEW_ID + '">-</span> 次</span>'
+    '<span class="md-ellipsis">阅读数：<span id="' + VIEW_ID + '">-</span>次</span>'
     "</div>"
     "</li>"
 )
 
-# 普通页面正文末尾
-VIEW_BOTTOM = (
+# 普通页面顶部元信息栏（md-source-file，与 GitHub / 贡献者同行）
+SOURCE_FACT = (
+    '<span class="md-source-file__fact">'
+    '<span class="md-icon" title="阅读数">' + EYE_SVG + "</span>"
+    '<span>阅读数：<span id="' + VIEW_ID + '">-</span>次</span>'
+    "</span>"
+)
+
+# 降级：无元信息栏时插到 h1 后
+VIEW_FALLBACK = (
     '<p class="page-views" style="text-align:center;margin-top:2rem;opacity:0.8">'
-    '本文阅读数：<span id="' + VIEW_ID + '">-</span> 次</p>'
+    '阅读数：<span id="' + VIEW_ID + '">-</span>次</p>'
 )
 
 
@@ -54,13 +63,15 @@ def on_post_page(output_content: str, page, config, **kwargs) -> str:
         if match:
             return output_content[: match.end()] + POST_FACT + output_content[match.end() :]
 
-    # 2) 普通页面：注入正文末尾（</article> 前）
-    match = re.search(r"</article>", output_content)
+    # 2) 普通页面：注入顶部元信息栏
+    match = re.search(r'(<aside class="md-source-file">)', output_content)
     if match:
-        return output_content[: match.start()] + VIEW_BOTTOM + output_content[match.start() :]
+        return (
+            output_content[: match.end()] + SOURCE_FACT + output_content[match.end() :]
+        )
 
     # 3) 降级：h1 之后
     match = re.search(r"(<h1[^>]*>.*?</h1>)", output_content, re.DOTALL)
     if match:
-        return output_content[: match.end()] + VIEW_BOTTOM + output_content[match.end() :]
+        return output_content[: match.end()] + VIEW_FALLBACK + output_content[match.end() :]
     return output_content

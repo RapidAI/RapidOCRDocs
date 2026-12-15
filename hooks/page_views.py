@@ -1,10 +1,8 @@
 # -*- encoding: utf-8 -*-
-"""在文章页元信息栏注入阅读数，由 counter.js 填入实际数值。
+"""在页面注入阅读数，由 counter.js 填入实际数值。
 
-支持 Material 两种元信息栏：
-- 博客文章（blog-post.html）：.md-post__meta 侧栏
-- 普通页面：<aside class="md-source-file">
-无元信息栏时降级到 h1 之后。
+- 博客/更新日志文章：注入左侧元信息栏 .md-post__meta
+- 普通页面：注入正文末尾（</article> 前）
 """
 
 import re
@@ -20,7 +18,10 @@ EYE_SVG = (
 
 VIEW_ID = "page-view-count"
 
-# 博客文章侧栏（blog-post.html 的 md-post__meta）
+# 博客类文章前缀（changelog 也是 blog 插件生成的文章）
+POST_PREFIXES = ("blog/posts/", "changelog/")
+
+# 博客文章左侧侧栏（blog-post.html 的 md-post__meta）
 POST_FACT = (
     '<li class="md-nav__item">'
     '<div class="md-nav__link">'
@@ -30,21 +31,11 @@ POST_FACT = (
     "</li>"
 )
 
-# 普通页面元信息栏（md-source-file）
-SOURCE_FACT = (
-    '<span class="md-source-file__fact">'
-    '<span class="md-icon" title="阅读数">' + EYE_SVG + "</span>"
-    '<span>阅读数：<span id="' + VIEW_ID + '">-</span> 次</span>'
-    "</span>"
+# 普通页面正文末尾
+VIEW_BOTTOM = (
+    '<p class="page-views" style="text-align:center;margin-top:2rem;opacity:0.8">'
+    '本文阅读数：<span id="' + VIEW_ID + '">-</span> 次</p>'
 )
-
-# 降级：无元信息栏时插到 h1 后
-VIEW_FALLBACK = (
-    '<p class="page-views">本文阅读数：<span id="' + VIEW_ID + '">-</span> 次</p>'
-)
-
-# 只给博客文章注入（changelog 也是 blog 插件生成的文章）
-POST_PREFIXES = ("blog/posts/", "changelog/")
 
 
 def on_post_page(output_content: str, page, config, **kwargs) -> str:
@@ -52,31 +43,24 @@ def on_post_page(output_content: str, page, config, **kwargs) -> str:
         return output_content
 
     src = (getattr(getattr(page, "file", None), "src_uri", "") or "").replace("\\", "/")
-    if not src.startswith(POST_PREFIXES):
-        return output_content
 
-    # 1) 博客文章侧栏：注入到 md-post__meta 的第二个 ul.md-nav__list（事实列表）
-    match = re.search(
-        r'(<ul class="md-post__meta md-nav__list">.*?<ul class="md-nav__list">)',
-        output_content,
-        re.DOTALL,
-    )
-    if match:
-        return output_content[: match.end()] + POST_FACT + output_content[match.end() :]
-
-    # 2) 普通页面元信息栏
-    match = re.search(r'(<aside class="md-source-file">)', output_content)
-    if match:
-        return (
-            output_content[: match.end()] + SOURCE_FACT + output_content[match.end() :]
+    # 1) 博客类：注入左侧元信息栏
+    if src.startswith(POST_PREFIXES):
+        match = re.search(
+            r'(<ul class="md-post__meta md-nav__list">.*?<ul class="md-nav__list">)',
+            output_content,
+            re.DOTALL,
         )
+        if match:
+            return output_content[: match.end()] + POST_FACT + output_content[match.end() :]
+
+    # 2) 普通页面：注入正文末尾（</article> 前）
+    match = re.search(r"</article>", output_content)
+    if match:
+        return output_content[: match.start()] + VIEW_BOTTOM + output_content[match.start() :]
 
     # 3) 降级：h1 之后
     match = re.search(r"(<h1[^>]*>.*?</h1>)", output_content, re.DOTALL)
     if match:
-        return (
-            output_content[: match.end()]
-            + VIEW_FALLBACK
-            + output_content[match.end() :]
-        )
+        return output_content[: match.end()] + VIEW_BOTTOM + output_content[match.end() :]
     return output_content

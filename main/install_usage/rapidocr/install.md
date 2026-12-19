@@ -56,7 +56,7 @@ pip install "rapidocr[rtl]" onnxruntime
 pip install "rapidocr[rtl]"
 ```
 
-`rtl` extra 会安装 `python-bidi`，用于调整从右向左语言的显示顺序。
+`rtl` extra 会安装 `python-bidi`。识别器先得到视觉顺序的文本，库内转换将其还原为逻辑顺序，因此 `result.txts` 可直接用于检索、存储，无需再做 bidi 转换。请勿对结果重复执行 bidi 重排；混合拉丁字母与数字的文本未保证完全可逆，建议固定版本与识别模型。
 
 ## 验证安装是否成功
 

@@ -2535,7 +2535,7 @@ You're not viewing the latest version.
 <p>If rapidocr and the inference engine are already installed, just install the extra dependency:</p>
 <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"rapidocr[rtl]"</span>
 </span></code></pre></div></td></tr></table></div>
-<p>The <code>rtl</code> extra installs <code>python-bidi</code>, which adjusts the display order for right-to-left languages.</p>
+<p>The <code>rtl</code> extra installs <code>python-bidi</code>. The recognizer produces text in visual order, which RapidOCR restores to logical order; <code>result.txts</code> can be indexed or stored directly without another bidi pass. Do not reorder it again — mixed Arabic/Latin/number text is not guaranteed to be reversible, so pin the release and recognition model.</p>
 <h2 id="verify-the-installation">Verify the installation<a class="headerlink" href="#verify-the-installation" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1"><code>rapidocr&gt;=2.0.3</code></label><label for="__tabbed_1_2"><code>rapidocr&gt;=2.0.0,&lt;2.0.2</code></label></div>
 <div class="tabbed-content">

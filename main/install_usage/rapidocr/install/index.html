@@ -2535,7 +2535,7 @@ You're not viewing the latest version.
 <p>如果已经安装了 rapidocr 和推理引擎，只需补充安装：</p>
 <div class="language-bash highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"rapidocr[rtl]"</span>
 </span></code></pre></div></td></tr></table></div>
-<p><code>rtl</code> extra 会安装 <code>python-bidi</code>，用于调整从右向左语言的显示顺序。</p>
+<p><code>rtl</code> extra 会安装 <code>python-bidi</code>。识别器先得到视觉顺序的文本，库内转换将其还原为逻辑顺序，因此 <code>result.txts</code> 可直接用于检索、存储，无需再做 bidi 转换。请勿对结果重复执行 bidi 重排；混合拉丁字母与数字的文本未保证完全可逆，建议固定版本与识别模型。</p>
 <h2 id="_4">验证安装是否成功<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1"><code>rapidocr&gt;=2.0.3</code> 验证方式</label><label for="__tabbed_1_2"><code>rapidocr&gt;=2.0.0,&lt;2.0.2</code> 验证方式</label></div>
 <div class="tabbed-content">

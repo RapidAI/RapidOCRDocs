@@ -64,7 +64,7 @@ If rapidocr and the inference engine are already installed, just install the ext
 pip install "rapidocr[rtl]"
 ```
 
-The `rtl` extra installs `python-bidi`, which adjusts the display order for right-to-left languages.
+The `rtl` extra installs `python-bidi`. The recognizer produces text in visual order, which RapidOCR restores to logical order; `result.txts` can be indexed or stored directly without another bidi pass. Do not reorder it again — mixed Arabic/Latin/number text is not guaranteed to be reversible, so pin the release and recognition model.
 
 ## Verify the installation
 

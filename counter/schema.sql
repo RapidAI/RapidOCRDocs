@@ -18,3 +18,5 @@ CREATE TABLE IF NOT EXISTS views (
 );
 CREATE INDEX IF NOT EXISTS idx_views_vid ON views(vid);
 CREATE INDEX IF NOT EXISTS idx_views_created ON views(created_at);
+-- 覆盖 (path, vid)：readPageStats 的 COUNT(*) / COUNT(DISTINCT vid) 避免全表扫描
+CREATE INDEX IF NOT EXISTS idx_views_path_vid ON views(path, vid);

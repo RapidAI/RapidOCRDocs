@@ -301,8 +301,8 @@
     
     
     <p class="banner">
-        🎉 最新更新日志：
-        <a href="../changelog/v3.10.1/" target="_blank" rel="noopener">v3.10.1</a>
+        🎉 最新文章：
+        <a href="2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/" target="_blank" rel="noopener">RapidOCR 的 2026：从「能跑」到「被依赖」</a>
     </p>
     
 
@@ -1904,7 +1904,7 @@ You're not viewing the latest version.
   
   
   <span class="md-ellipsis">
-    2026/11
+    2026/12
     
   </span>
   
@@ -2320,6 +2320,15 @@ You're not viewing the latest version.
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#rapidocr-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      RapidOCR 的 2026：从「能跑」到「被依赖」
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#2026-rapidocr-2026-ai" class="md-nav__link">
     <span class="md-ellipsis">
       2026: RapidOCR 获得 2026 上海开源软件应用创新大赛开源 AI 工具赛道三等奖
@@ -2684,6 +2693,255 @@ You're not viewing the latest version.
       <header class="md-typeset">
         <h1 id="blog">Blog<a class="headerlink" href="#blog" title="Permanent link">&para;</a></h1><p class="page-views" style="text-align:center;margin-top:2rem;opacity:0.8">阅读数：<span id="page-view-count">-</span>次</p>
       </header>
+      
+        <article class="md-post md-post--excerpt">
+  <header class="md-post__header">
+    
+      <nav class="md-post__authors md-typeset">
+        
+          <span class="md-author">
+            <img src="https://avatars.githubusercontent.com/u/28639377?v=4" alt="SWHL">
+          </span>
+        
+      </nav>
+    
+    <div class="md-post__meta md-meta">
+      <ul class="md-meta__list">
+        <li class="md-meta__item">
+          <time datetime="2026-12-31 00:00:00+00:00">2026/12/31</time></li>
+        
+          <li class="md-meta__item">
+            分类于
+            
+              <a href="category/general/" class="md-meta__link">General</a></li>
+        
+        
+          
+          <li class="md-meta__item">
+            
+              需要 5 分钟阅读时间
+            
+          </li>
+        
+      </ul>
+      
+    </div>
+  </header>
+  <div class="md-post__content md-typeset">
+    <h2 id="rapidocr-2026"><a class="toclink" href="2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/">RapidOCR 的 2026：从「能跑」到「被依赖」</a></h2>
+<blockquote>
+<p><strong>年度总结 · 数据截至 2026 年 12 月 31 日</strong>
+数据来源：<a href="https://github.com/RapidAI/RapidOCR">GitHub 仓库 RapidAI/RapidOCR</a>、GitHub 依赖图、<a href="https://pypi.org/project/rapidocr/">PyPI</a>、<a href="https://pepy.tech/project/rapidocr">pepy.tech</a>、<a href="https://pypistats.org/packages/rapidocr">pypistats</a>、RapidOCR 官方文档博客与公开大赛材料。统计口径差异见文末说明。</p>
+</blockquote>
+<hr />
+<h3 id="_1"><a class="toclink" href="2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/#_1">一、年度数据速览</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">维度</th>
+<th>2026 年表现</th>
+<th>累计 / 对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Commit 数</td>
+<td><strong>152 次</strong>（按提交者日期）</td>
+<td>主分支历史约 1,576 次贡献</td>
+</tr>
+<tr>
+<td style="text-align: right;">GitHub Release 数</td>
+<td><strong>13 个</strong>（v3.5.0 → v3.10.1）</td>
+<td>历史累计 <strong>57 个</strong> Release, 66 个 Tag</td>
+</tr>
+<tr>
+<td style="text-align: right;">PyPI 发版数量</td>
+<td><strong>13 个正式版本</strong>（<code>rapidocr</code>）</td>
+<td>统一新包 2025-03-09 首发 2.0.0；历史累计 33 个版本（2025 年 20 个 + 2026 年 13 个）</td>
+</tr>
+<tr>
+<td style="text-align: right;">PR 数量</td>
+<td>新建 <strong>78</strong> 个，合并 <strong>39</strong> 个，关闭 <strong>46</strong> 个</td>
+<td>历史累计合并 125 个 PR</td>
+</tr>
+<tr>
+<td style="text-align: right;">Issue 数量</td>
+<td>新建 <strong>73</strong> 个，关闭 <strong>73</strong> 个</td>
+<td>历史 317 关闭 / 24 未关闭（关闭率 93%）</td>
+</tr>
+<tr>
+<td style="text-align: right;">Star 累计</td>
+<td><strong>8,965</strong>（12/31）</td>
+<td>5/12 为 6,473，区间净增 <strong>+2,492</strong>；近 30 天 +302</td>
+</tr>
+<tr>
+<td style="text-align: right;">PyPI 下载累计</td>
+<td><code>rapidocr</code> <strong>5,239 万</strong>；旧包 <code>rapidocr-onnxruntime</code> <strong>3,928 万</strong></td>
+<td>两包合计约 <strong>9,167 万</strong>；<code>rapidocr</code> 近 30 天 1,063 万</td>
+</tr>
+<tr>
+<td style="text-align: right;">GitHub Release 附件下载</td>
+<td>2026 年新发版均无附件</td>
+<td>历史附件累计 <strong>1,406,548 次</strong>（约 140.7 万）</td>
+</tr>
+<tr>
+<td style="text-align: right;">下游引用（生态引用）</td>
+<td>GitHub 依赖图 <strong>1,984 个仓库</strong>、<strong>316 个包</strong></td>
+<td>10 月为 1,329 个，两月余增长约 49%</td>
+</tr>
+<tr>
+<td style="text-align: right;">社区与治理</td>
+<td>贡献者 <strong>60–63 位</strong>、Forks 822, Watchers 63, Discussions 290</td>
+<td>核心贡献者 SWHL 1,086 次、znsoftm 363 次、benjaminwan 36 次</td>
+</tr>
+</tbody>
+</table>
+<p>如果用一句话概括这一年：<strong>发版稳定、引擎铺满、下载冲上千万级月活，最关键的变化是它成了大量开源项目默认依赖的底层 OCR 引擎。</strong></p>
+<hr />
+<h3 id="2026-13"><a class="toclink" href="2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/#2026-13">二、2026 发版时间线：13 个版本，一条清晰主线</a></h3>
+<table>
+<thead>
+<tr>
+<th>发布日期</th>
+<th>版本</th>
+<th>关键变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01-06</td>
+<td>v3.5.0</td>
+<td>新增俄、阿、印地、泰米尔、泰卢固 5 个多语种模型；重构 Paddle 推理代码；引入 <code>python-bidi</code></td>
+</tr>
+<tr>
+<td>01-28</td>
+<td>v3.6.0</td>
+<td>引入 <strong>MNN 推理后端</strong> 与模型列表；模块化 MNN / OpenVINO 引擎；修复 OpenVINO 废弃导入</td>
+</tr>
+<tr>
+<td>03-04</td>
+<td>v3.7.0</td>
+<td>新增 <strong>TensorRT</strong>；实验性支持 ONNXRuntime CoreML, PyTorch MPS；统一公共接口 <code>__all__</code></td>
+</tr>
+<tr>
+<td>04-08</td>
+<td>v3.8.0</td>
+<td><code>model_root_dir</code> 与 <code>download_models</code>（API + CLI）；PP-OCRv5 方向分类模块；按引擎划分的 7 套 Docker 环境；上线 ClawHub Skill</td>
+</tr>
+<tr>
+<td>04-11</td>
+<td>v3.8.1</td>
+<td>修复缺失 <code>DEFAULT_MODEL_PATH</code></td>
+</tr>
+<tr>
+<td>06-11</td>
+<td>v3.8.2</td>
+<td>默认下载模型配置；<code>to_markdown</code> 重排规则优化；CLI 语言选项与空可视化修复</td>
+</tr>
+<tr>
+<td>06-11</td>
+<td>v3.8.3</td>
+<td>修复 wheel 未包含嵌套包资源</td>
+</tr>
+<tr>
+<td>06-15</td>
+<td>v3.8.4</td>
+<td>wheel 打包迁移到 <code>pyproject.toml</code> + <code>setuptools-scm</code>；最低 Python 版本提升至 <strong>3.8</strong></td>
+</tr>
+<tr>
+<td>06-23</td>
+<td><strong>v3.9.0</strong></td>
+<td><strong>PP-OCRv6 det/rec small 设为默认模型</strong>（显著优于 PP-OCRv4）；ONNXRuntime + OpenVINO 支持；whl 体积 15 MB → 29 MB</td>
+</tr>
+<tr>
+<td>07-02</td>
+<td>v3.9.1</td>
+<td>PP-OCRv6 覆盖 PaddlePaddle, PyTorch, MNN 后端</td>
+</tr>
+<tr>
+<td>07-21</td>
+<td>v3.9.2</td>
+<td><code>use_preprocess_img</code>、垂直 padding 控制；PP-OCRv6 TensorRT 精度验证；Torch 版 rec tiny 性能优化</td>
+</tr>
+<tr>
+<td>10-08</td>
+<td>v3.10.0</td>
+<td>多语言模型路由与 YAML 集中配置；内存缓冲区加载图像；PyTorch <code>weights_only=True</code>、OpenCV 默认 headless</td>
+</tr>
+<tr>
+<td>12-08</td>
+<td>v3.10.1</td>
+<td>OpenVINO <code>inference_precision_hint</code>；<code>vis()</code> 用 khatt 渲染阿拉伯文；EXIF 方向、16-bit/ 透明 /CMYK 图像、词框评分等一批修复</td>
+</tr>
+</tbody>
+</table>
+<p><strong>节奏解读：</strong> 13 次 Release 平均约每 28 天一次；上半年偏「能力扩张」（MNN, TensorRT, Docker、打包体系），下半年偏「模型换代与稳定性」（PP-OCRv6 全后端覆盖、多语言路由、安全与图像兼容）。年末最后三周仍有密集 PR 进入主干：原生 CoreML 引擎、<code>rapidocr benchmark</code> 命令、下载文件 SHA256 校验与原子写入、双向文本与多栏排序修复等。</p>
+<hr />
+<h3 id="_2"><a class="toclink" href="2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/#_2">三、四个季度的故事</a></h3>
+<h4 id="q1"><a class="toclink" href="2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/#q1">Q1｜把推理引擎的版图铺开</a></h4>
+<p>1 月 6 日 v3.5.0 补齐 5 个多语言模型并重构 Paddle 推理；1 月 15 日公布 2025 年度 AtomGit 官方 <strong>G-Star 项目毕业认证</strong>；1 月 21 日发布《RapidOCR 支持 MNN 推理引擎》，1 月 28 日 v3.6.0 落地 MNN；2 月接连发布 ONNX Runtime CoreML vs CPU 实测、与 PaddleOCR 速度对比、TensorRT 支持记录；3 月 4 日 v3.7.0 加入 TensorRT, PyTorch MPS 与 CoreML 实验支持。这一季度几乎每篇技术博客都对应一次可验证的能力交付。</p>
+<h4 id="q2"><a class="toclink" href="2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/#q2">Q2｜模型换代与工程化收紧</a></h4>
+<p>4 月 8 日 v3.8.0 同时交付模型下载管理、PP-OCRv5 方向分类、7 套按引擎划分的 Docker 开发环境和 ClawHub Skill；4—6 月连续四个补丁版把构建系统迁到 <code>pyproject.toml</code>、抬升 Python 基线并修复打包资源；6 月 23 日 v3.9.0 完成年度最关键的默认模型切换——<strong>PP-OCRv6</strong>。大小 traded-off 很明确：识别效果提升，whl 从约 15 MB 增至 29 MB。</p>
+<h4 id="q3pp-ocrv6-pypi"><a class="toclink" href="2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/#q3pp-ocrv6-pypi">Q3｜PP-OCRv6 全后端覆盖，PyPI 下载爆发</a></h4>
+<p>7 月 2 日、7 月 21 日两个版本让 PP-OCRv6 陆续覆盖 PaddlePaddle, PyTorch, MNN 与 TensorRT。下载增长在下半年明显加速：按 pypistats 可查的近 180 天（7/3—12/30）统计，<code>rapidocr</code> 累计约 3,001 万次（含镜像）/ 2,934 万次（不含镜像）；按 pepy 全历史口径累计 5,239 万次，12 月单月即超 1,000 万次。需要澄清的是，统一新包 <code>rapidocr</code> 并非 2026 年才首发——它早在 2025 年 3 月 9 日就以 2.0.0 上线，2026 年是它真正完成对旧包 <code>rapidocr-onnxruntime</code> 的下载量反超与默认化（<code>pip install rapidocr</code>）的一年。10 月 29—30 日，RapidOCR 获 <strong>2026 上海开源软件应用创新大赛·开源 AI 工具赛道三等奖</strong>。</p>
+<h4 id="q4"><a class="toclink" href="2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/#q4">Q4｜稳定性、多语言与安全加固</a></h4>
+<p>10 月 8 日 v3.10.0 带来多语言模型路由、YAML 集中配置、内存图像加载与依赖安全加固；12 月 8 日 v3.10.1 是年内最后一次正式发版，官方发布文中给出阶段性成绩：Star 8.7k+、累计下载 43M、引用项目 1,722 个、贡献者 62 位。到年底，这几项分别推进到 8,965、约 9,167 万（两个主包合计）、1,984 与 60–63 位。</p>
+<hr />
+<h3 id="_3"><a class="toclink" href="2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/#_3">四、下载与生态引用：真正能说明「被用起来」的数字</a></h3>
+<p><strong>下载结构（截至 12/30，pepy.tech）</strong></p>
+<table>
+<thead>
+<tr>
+<th>PyPI 包</th>
+<th style="text-align: right;">累计下载</th>
+<th style="text-align: right;">近 30 天</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rapidocr</code></td>
+<td style="text-align: right;">52,385,457</td>
+<td style="text-align: right;">10,633,250</td>
+<td>2025-03-09 首发 2.0.0；3.10.0 占近 90 天 46.0%，3.9.2 占 30.4%</td>
+</tr>
+<tr>
+<td><code>rapidocr-onnxruntime</code></td>
+<td style="text-align: right;">39,281,239</td>
+<td style="text-align: right;">8,779,273</td>
+<td>经典包，停留在 1.4.4，存量需求依旧旺盛</td>
+</tr>
+</tbody>
+</table>
+<p>其他引擎包（pypistats，12 月）：<code>rapidocr-openvino</code> 3,864 次 / 月、<code>rapidocr-paddle</code> 1,031 次 / 月。GitHub Release 附件历史累计下载 1,406,548 次，主要来自 2022—2024 年随 Release 分发的 Demo 动图与示例素材；2026 年 13 个 Release 均未挂载附件。</p>
+<p><strong>生态引用（GitHub 依赖图）</strong></p>
+<ul>
+<li><strong>1,984 个仓库</strong>、<strong>316 个包</strong> 声明依赖 <code>rapidocr</code>（12/31 口径）；10 月大赛材料为 1,329 个上游引用项目，12 月 8 日发布文为 1,722 个，呈持续加速趋势。</li>
+<li>代表性下游包括 <strong>Docling、LangChain、Langchain-Chatchat、CnOCR、Umi-OCR、PAI-RAG、OpenAdapt、VideoCaptioner</strong> 等，覆盖文档解析、RAG、截图 / 笔记工具、工业与端侧应用。</li>
+<li>生态入口：独立文档站、Hugging Face / ModelScope Demo, Colab Notebook, ClawHub Skill，以及 GitHub 主仓库 + Gitee 镜像双站；社群由 9 个 QQ 群、4 个微信群、1 个公众号、1 个 Discord 组成，10 月口径覆盖 1 万+ 开发者。</li>
+</ul>
+<hr />
+<h3 id="_4"><a class="toclink" href="2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/#_4">五、社区与治理：增长背后的真实压力</a></h3>
+<p>2026 年新建 73 个 Issue、关闭 73 个，历史关闭率 93%；新建 78 个 PR、合并 39 个、按关闭时间口径关闭 46 个，历史累计合并 125 个。贡献者 API 记录 60 位默认分支贡献者（含各分支与 PR 作者的其他口径为 62–63 位），其中 SWHL 1,086 次、znsoftm 363 次、benjaminwan 36 次；多位中文与海外贡献者通过 PP-OCRv6 后端、阿拉伯语渲染、CoreML、性能优化等 PR 深度参与。</p>
+<p>值得坦诚记录的是维护带宽问题：年末仍有 30 余个未关闭 PR，第三方统计显示新 PR 半数在 9.5 天内合并、新 Issue 半数在 9.7 天内获得首次回复。对一个近 9k Star、月下载超千万的底层库而言，贡献者体系与响应效率会是 2027 年比功能列表更重要的命题。</p>
+<hr />
+<h3 id="2027"><a class="toclink" href="2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/#2027">六、展望 2027</a></h3>
+<p>官方路线图指向三个方向：扩展更多语种模型并适配国产加速硬件；对接文档理解链路 <strong>RapidDoc</strong>；补充真实场景示例与教程、建设贡献者体系与开源培优生态。</p>
+<p>2026 年的 RapidOCR 完成了一次角色转换：从「把 PaddleOCR 模型转成 ONNX 的工程化移植」，变成「多引擎、多语言、可直接依赖的离线 OCR 底座」。算法精度沿用上游、工程可靠性自己兜底——这条务实路线，最终由 9,167 万次下载和 1,984 个下游仓库给出了答案。</p>
+<hr />
+<h3 id="_5"><a class="toclink" href="2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/#_5">附：数据口径与核验说明</a></h3>
+<ol>
+<li><strong>Commit / PR / Issue</strong>：来自 GitHub REST Search API。152 次 commit 按 <code>committer-date:2026-01-01..2026-12-31</code>；PR「合并 39」按 2026 年创建且已合并，「关闭 46」按 2026 年关闭时间，两者口径不同不可相减。Issue 的「新建 73 / 关闭 73」同为 Search API 口径。</li>
+<li><strong>发版</strong>：2026 年 13 个 GitHub Release（v3.5.0—v3.10.1），与 PyPI <code>rapidocr</code> 的 13 个正式版本对应；历史累计 57 个 Release, 66 个 Tag。</li>
+<li><strong>Star</strong>：8,965 为 2026-12-31 GitHub API 实时值。全年起点缺少可核验的逐日历史，故仅给出第三方逐周序列中 5 月 12 日（6,473）至 12 月 29 日（8,963）/ 12 月 31 日（8,965）的可验证区间增长，不对外推全年净增做断言。</li>
+<li><strong>下载</strong>：累计下载以 pepy.tech 为主口径（统计 PyPI 下载，含 CI 与镜像流量，截至 2026-12-30），与官方 12 月 8 日「43M」表述可互相印证；pypistats 按 <code>with_mirrors</code> / <code>without_mirrors</code> 分类统计，数值略低，且 <code>/overall</code> 接口仅返回近约 180 天日数据（起始 2026-07-03 并非包的首发日）。两个 PyPI 包合计约 9,167 万次，不同包之间存在版本迭代带来的下载迁移，不宜简单视作 9,167 万独立用户。</li>
+<li><strong>新包首发日</strong>：以 PyPI 官方 JSON 为准，<code>rapidocr</code> 首个版本 <strong>2.0.0</strong> 上传于 <strong>2025-03-09 02:58:03 UTC</strong>（北京时间 10:58:03）；此后 2025 年发布 20 个版本、2026 年发布 13 个版本。</li>
+<li><strong>生态引用</strong>：GitHub Dependency Graph 显示的数字为近似值（官方页面注明 "These counts are approximate"），且与各时期博客、路演材料统计时点不同。</li>
+<li><strong>贡献者</strong>：GitHub Contributors API 仅统计默认分支，与第三方全量统计存在 60 / 62 / 63 的口径差。</li>
+</ol>
+    
+  </div>
+</article>
       
         <article class="md-post md-post--excerpt">
   <header class="md-post__header">

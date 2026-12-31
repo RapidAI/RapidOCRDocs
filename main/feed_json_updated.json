@@ -13,6 +13,36 @@
     "language": "zh",
     "items": [
         {
+            "id": "https://rapidai.github.io/RapidOCRDocs/main/blog/2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/",
+            "url": "https://rapidai.github.io/RapidOCRDocs/main/blog/2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/",
+            "title": "RapidOCR \u7684 2026\uff1a\u4ece\u300c\u80fd\u8dd1\u300d\u5230\u300c\u88ab\u4f9d\u8d56\u300d",
+            "content_html": "<blockquote>\n<p><strong>\u5e74\u5ea6\u603b\u7ed3 \u00b7 \u6570\u636e\u622a\u81f3 2026 \u5e74 12 \u6708 31 \u65e5</strong>\n\u6570\u636e\u6765\u6e90\uff1a<a href=\"https://github.com/RapidAI/RapidOCR\">GitHub \u4ed3\u5e93 RapidAI/RapidOCR</a>\u3001GitHub \u4f9d\u8d56\u56fe\u3001[PyPI](https://pypi.org/project/rapido...</p>\n</blockquote>",
+            "image": null,
+            "date_modified": "2026-12-31T14:56:40+00:00",
+            "date_published": "2026-12-31T00:00:00+00:00",
+            "authors": [
+                {
+                    "name": "SWHL"
+                }
+            ],
+            "tags": null
+        },
+        {
+            "id": "https://rapidai.github.io/RapidOCRDocs/main/en/blog/2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/",
+            "url": "https://rapidai.github.io/RapidOCRDocs/main/en/blog/2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/",
+            "title": "RapidOCR \u7684 2026\uff1a\u4ece\u300c\u80fd\u8dd1\u300d\u5230\u300c\u88ab\u4f9d\u8d56\u300d",
+            "content_html": "<blockquote>\n<p><strong>\u5e74\u5ea6\u603b\u7ed3 \u00b7 \u6570\u636e\u622a\u81f3 2026 \u5e74 12 \u6708 31 \u65e5</strong>\n\u6570\u636e\u6765\u6e90\uff1a<a href=\"https://github.com/RapidAI/RapidOCR\">GitHub \u4ed3\u5e93 RapidAI/RapidOCR</a>\u3001GitHub \u4f9d\u8d56\u56fe\u3001[PyPI](https://pypi.org/project/rapido...</p>\n</blockquote>",
+            "image": null,
+            "date_modified": "2026-12-31T14:56:40+00:00",
+            "date_published": "2026-12-31T00:00:00+00:00",
+            "authors": [
+                {
+                    "name": "SWHL"
+                }
+            ],
+            "tags": null
+        },
+        {
             "id": "https://rapidai.github.io/RapidOCRDocs/main/blog/2026/11/01/2026-soac/",
             "url": "https://rapidai.github.io/RapidOCRDocs/main/blog/2026/11/01/2026-soac/",
             "title": "2026: RapidOCR \u83b7\u5f97 2026 \u4e0a\u6d77\u5f00\u6e90\u8f6f\u4ef6\u5e94\u7528\u521b\u65b0\u5927\u8d5b\u5f00\u6e90 AI \u5de5\u5177\u8d5b\u9053\u4e09\u7b49\u5956",
@@ -275,36 +305,6 @@
             "image": null,
             "date_modified": "2026-10-08T03:47:48+00:00",
             "date_published": "2026-02-06T00:00:00+00:00",
-            "authors": [
-                {
-                    "name": "SWHL"
-                }
-            ],
-            "tags": null
-        },
-        {
-            "id": "https://rapidai.github.io/RapidOCRDocs/main/blog/2025/05/16/rapidocr-%E9%9B%86%E6%88%90-pp-ocrv4_server_rec_doc-%E6%A8%A1%E5%9E%8B%E8%AE%B0%E5%BD%95/",
-            "url": "https://rapidai.github.io/RapidOCRDocs/main/blog/2025/05/16/rapidocr-%E9%9B%86%E6%88%90-pp-ocrv4_server_rec_doc-%E6%A8%A1%E5%9E%8B%E8%AE%B0%E5%BD%95/",
-            "title": "RapidOCR \u96c6\u6210 PP-OCRv4_server_rec_doc \u6a21\u578b\u8bb0\u5f55",
-            "content_html": "<blockquote>\n<p>\u8be5\u6587\u7ae0\u4e3b\u8981\u8bb0\u5f55 RapidOCR \u5982\u4f55\u96c6\u6210 PP-OCRv4_server_rec_doc \u6a21\u578b\u7684\uff0c\u6d89\u53ca\u6a21\u578b\u8f6c\u6362\uff0c\u6a21\u578b\u7cbe\u5ea6\u6d4b\u8bd5\u7b49\u6b65\u9aa4\u3002</p>\n</blockquote>",
-            "image": null,
-            "date_modified": "2026-10-08T03:47:48+00:00",
-            "date_published": "2025-05-13T14:45:27+00:00",
-            "authors": [
-                {
-                    "name": "SWHL"
-                }
-            ],
-            "tags": null
-        },
-        {
-            "id": "https://rapidai.github.io/RapidOCRDocs/main/blog/2026/06/17/rapidocr-%E9%9B%86%E6%88%90-pp-ocrv6-det-%E6%A8%A1%E5%9E%8B%E8%AE%B0%E5%BD%95/",
-            "url": "https://rapidai.github.io/RapidOCRDocs/main/blog/2026/06/17/rapidocr-%E9%9B%86%E6%88%90-pp-ocrv6-det-%E6%A8%A1%E5%9E%8B%E8%AE%B0%E5%BD%95/",
-            "title": "RapidOCR \u96c6\u6210 PP-OCRv6 Det \u6a21\u578b\u8bb0\u5f55",
-            "content_html": "",
-            "image": null,
-            "date_modified": "2026-10-08T03:47:48+00:00",
-            "date_published": "2026-06-17T00:00:00+00:00",
             "authors": [
                 {
                     "name": "SWHL"

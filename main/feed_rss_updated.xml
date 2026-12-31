@@ -13,8 +13,8 @@
     <language>zh</language>
 
     
-    <pubDate>Wed, 23 Dec 2026 18:44:39 -0000</pubDate>
-    <lastBuildDate>Wed, 23 Dec 2026 18:44:39 -0000</lastBuildDate>
+    <pubDate>Thu, 31 Dec 2026 15:00:38 -0000</pubDate>
+    <lastBuildDate>Thu, 31 Dec 2026 15:00:38 -0000</lastBuildDate>
     <ttl>1440</ttl>
 
     
@@ -30,6 +30,50 @@
     
 
     
+    
+    <item>
+      <title>RapidOCR 的 2026：从「能跑」到「被依赖」</title>
+      
+      
+        
+      <author>SWHL</author>
+        
+      
+      
+      
+      <description>&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;年度总结 · 数据截至 2026 年 12 月 31 日&lt;/strong&gt;
+数据来源：&lt;a href=&#34;https://github.com/RapidAI/RapidOCR&#34;&gt;GitHub 仓库 RapidAI/RapidOCR&lt;/a&gt;、GitHub 依赖图、[PyPI](https://pypi.org/project/rapido...&lt;/p&gt;
+&lt;/blockquote&gt;</description>
+      <link>https://rapidai.github.io/RapidOCRDocs/main/blog/2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/</link>
+      <pubDate>Thu, 31 Dec 2026 14:56:40 +0000</pubDate>
+      <source url="https://rapidai.github.io/RapidOCRDocs/main/feed_rss_updated.xml">RapidOCR 文档</source>
+      
+      <guid isPermaLink="true">https://rapidai.github.io/RapidOCRDocs/main/blog/2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/</guid>
+      
+    </item>
+    
+    <item>
+      <title>RapidOCR 的 2026：从「能跑」到「被依赖」</title>
+      
+      
+        
+      <author>SWHL</author>
+        
+      
+      
+      
+      <description>&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;年度总结 · 数据截至 2026 年 12 月 31 日&lt;/strong&gt;
+数据来源：&lt;a href=&#34;https://github.com/RapidAI/RapidOCR&#34;&gt;GitHub 仓库 RapidAI/RapidOCR&lt;/a&gt;、GitHub 依赖图、[PyPI](https://pypi.org/project/rapido...&lt;/p&gt;
+&lt;/blockquote&gt;</description>
+      <link>https://rapidai.github.io/RapidOCRDocs/main/en/blog/2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/</link>
+      <pubDate>Thu, 31 Dec 2026 14:56:40 +0000</pubDate>
+      <source url="https://rapidai.github.io/RapidOCRDocs/main/feed_rss_updated.xml">RapidOCR 文档</source>
+      
+      <guid isPermaLink="true">https://rapidai.github.io/RapidOCRDocs/main/en/blog/2026/12/31/rapidocr-2026-from-able-to-run-to-being-relied-on/</guid>
+      
+    </item>
     
     <item>
       <title>2026: RapidOCR 获得 2026 上海开源软件应用创新大赛开源 AI 工具赛道三等奖</title>
@@ -386,46 +430,6 @@
       <source url="https://rapidai.github.io/RapidOCRDocs/main/feed_rss_updated.xml">RapidOCR 文档</source>
       
       <guid isPermaLink="true">https://rapidai.github.io/RapidOCRDocs/main/blog/2026/02/06/rapidocr-vs-paddleocr/</guid>
-      
-    </item>
-    
-    <item>
-      <title>RapidOCR 集成 PP-OCRv4_server_rec_doc 模型记录</title>
-      
-      
-        
-      <author>SWHL</author>
-        
-      
-      
-      
-      <description>&lt;blockquote&gt;
-&lt;p&gt;该文章主要记录 RapidOCR 如何集成 PP-OCRv4_server_rec_doc 模型的，涉及模型转换，模型精度测试等步骤。&lt;/p&gt;
-&lt;/blockquote&gt;</description>
-      <link>https://rapidai.github.io/RapidOCRDocs/main/blog/2025/05/16/rapidocr-%E9%9B%86%E6%88%90-pp-ocrv4_server_rec_doc-%E6%A8%A1%E5%9E%8B%E8%AE%B0%E5%BD%95/</link>
-      <pubDate>Thu, 08 Oct 2026 03:47:48 +0000</pubDate>
-      <source url="https://rapidai.github.io/RapidOCRDocs/main/feed_rss_updated.xml">RapidOCR 文档</source>
-      
-      <guid isPermaLink="true">https://rapidai.github.io/RapidOCRDocs/main/blog/2025/05/16/rapidocr-%E9%9B%86%E6%88%90-pp-ocrv4_server_rec_doc-%E6%A8%A1%E5%9E%8B%E8%AE%B0%E5%BD%95/</guid>
-      
-    </item>
-    
-    <item>
-      <title>RapidOCR 集成 PP-OCRv6 Det 模型记录</title>
-      
-      
-        
-      <author>SWHL</author>
-        
-      
-      
-      
-      <description></description>
-      <link>https://rapidai.github.io/RapidOCRDocs/main/blog/2026/06/17/rapidocr-%E9%9B%86%E6%88%90-pp-ocrv6-det-%E6%A8%A1%E5%9E%8B%E8%AE%B0%E5%BD%95/</link>
-      <pubDate>Thu, 08 Oct 2026 03:47:48 +0000</pubDate>
-      <source url="https://rapidai.github.io/RapidOCRDocs/main/feed_rss_updated.xml">RapidOCR 文档</source>
-      
-      <guid isPermaLink="true">https://rapidai.github.io/RapidOCRDocs/main/blog/2026/06/17/rapidocr-%E9%9B%86%E6%88%90-pp-ocrv6-det-%E6%A8%A1%E5%9E%8B%E8%AE%B0%E5%BD%95/</guid>
       
     </item>
     
